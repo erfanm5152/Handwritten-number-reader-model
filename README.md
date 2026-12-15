@@ -10,6 +10,21 @@ The sequence model uses convolution and pooling to extract visual features. A re
 
 ![Illustrative CTC path that turns repeated digits and blanks into 207](docs/ctc-example.png)
 
+## Recorded evaluation
+
+The saved Colab run compares segmenting a string into individual digits and classifying them with recognizing the entire number using a convolutional recurrent neural network (CRNN) and CTC. A prediction counted as correct when its decoded number matched the reference number.
+
+| Evaluation set | Method | Exact match |
+| --- | --- | ---: |
+| ORAND-CAR-2014 test split | Segment digits, then classify | 315 / 1,172 (26.88%) |
+| ORAND-CAR-2014 test split | CRNN + CTC | 1,065 / 1,172 (90.87%) |
+| DIDA | CRNN + CTC | 27.12% |
+| CVL | CRNN + CTC | 43.34% |
+
+![Exact-match accuracy from the original Colab run on the ORAND-CAR test split, DIDA and CVL](docs/evaluation-results.png)
+
+The two ORAND-CAR figures use the notebook's 1,172-image test split. The DIDA and CVL rows report separate evaluations from the same notebook. The figures and plotted values come from the saved Colab outputs.
+
 ## Original notebooks
 
 | Notebook | What it covers |
