@@ -25,6 +25,14 @@ The saved Colab run compares segmenting a string into individual digits and clas
 
 The two ORAND-CAR figures use the notebook's 1,172-image test split. The DIDA and CVL rows report separate evaluations from the same notebook. The figures and plotted values come from the saved Colab outputs.
 
+## Dataset sources
+
+| Dataset | Exact input used in the internship notebooks | Source |
+| --- | --- | --- |
+| ORAND-CAR-2014 | The Colab report combines image and label files from CAR-A and CAR-B, then makes its own 90/10 holdout split. The 1,172-image results above refer to that holdout. | [ICFHR 2014 competition and dataset download](https://www.orand.cl/icfhr2014-hdsr/#datasets) |
+| DIDA | The transfer evaluation reads the 12,000-string release and its `DIDA_12000_String_Digit_Labels.csv` label file. | [DIDA project and releases](https://didadataset.github.io/DIDA/) · [Kaggle distribution used in Colab](https://www.kaggle.com/datasets/ayavariabdi/didadataset) |
+| CVL digit strings | The CVL evaluation reads the `cvl-strings-eval.zip` images and their filename labels. | [CVL digit-string dataset and original citation](https://zenodo.org/records/1492173) |
+
 ## Original notebooks
 
 | Notebook | What it covers |
