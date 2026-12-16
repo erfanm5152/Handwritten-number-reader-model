@@ -10,6 +10,18 @@ The sequence model uses convolution and pooling to extract visual features. A re
 
 ![Illustrative CTC path that turns repeated digits and blanks into 207](docs/ctc-example.png)
 
+## How the two approaches handle a number
+
+The baseline finds digit intervals in the image, resizes each crop to 28 × 28 and passes it to the single-digit CNN. Reading the complete number depends on both finding the correct intervals and classifying each crop. The sequence model instead resizes the entire grayscale image to the dimensions derived from the training set and processes it as a single example.
+
+| Stage | Sequence model representation |
+| --- | --- |
+| Convolution and pooling | For an input of height `H` and width `W`, the final feature map has `floor(H / 16) × floor(W / 8)` cells with 256 channels. |
+| Spatial-to-sequence reshape | Each feature-map cell becomes one timestep. A dense layer projects each 256-value vector to 64 features before the bidirectional LSTMs. |
+| CTC training and decoding | Training counts the true digits before `-1` label padding. Decoding uses the full output sequence, then converts the decoded digits into a number. |
+
+The feature-map reshape gives the recurrent layers a sequence to work with even when a handwritten digit overlaps its neighbor. The earlier CTC diagram illustrates how several timesteps can map to one output symbol. [Colab source](notebooks/colab-report.ipynb)
+
 ## Recorded evaluation
 
 The saved Colab run compares segmenting a string into individual digits and classifying them with recognizing the entire number using a convolutional recurrent neural network (CRNN) and CTC. A prediction counted as correct when its decoded number matched the reference number.
